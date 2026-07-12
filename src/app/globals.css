@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080808; /* Museum pitch dark */
+  --foreground: #f8f7f2; /* Brighter warm linen text */
+  --accent-gold: #c5a880; /* Elegant bronze/gold */
+  --charcoal: #121212; /* Section panels */
+  --muted-text: #b5b5b0; /* Enhanced visibility muted text */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --font-serif: var(--font-serif-display), Georgia, serif;
+  --font-sans: var(--font-sans-body), sans-serif;
+  --color-gold: var(--accent-gold);
+  --color-ivory: var(--foreground);
+  --color-charcoal: var(--charcoal);
+  --color-pitch: var(--background);
+  --color-muted-text: var(--muted-text);
+  --font-weight-light: 450;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-body), sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom smooth animations & scroll settings */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for clean presentation but allow scroll */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a880;
+}
+
+/* Editorial styling utilities */
+.text-stroke-gold {
+  -webkit-text-stroke: 1px rgba(197, 168, 128, 0.4);
+  color: transparent;
+}
+
+.text-stroke-ivory {
+  -webkit-text-stroke: 1px rgba(250, 249, 246, 0.2);
+  color: transparent;
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(197, 168, 128, 0.2);
+}
+
+.exhibition-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Layout helpers */
+.section-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+/* Animation utilities */
+@keyframes grid-glow {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.3; }
+}
+
+.grid-glow-effect {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(197, 168, 128, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 168, 128, 0.05) 1px, transparent 1px);
+  animation: grid-glow 8s ease-in-out infinite;
 }
